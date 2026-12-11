@@ -1,4 +1,4 @@
-# app.R — Customer Intelligence Scan
+# app.R — Customer Scan
 # Orden de pestañas: Pirámide valor, Comportamiento, Experiencia y
 # Fidelización, Captación, Contactabilidad, Gestión de Ventas.
 #
@@ -207,8 +207,22 @@ kpis_vista2 <- function(sufijo = "") {
 }
 
 # ---------- UI ----------
+# Logo de Beyond Insights (arriba a la derecha, sobre fondo blanco para que el texto
+# negro se lea sobre la barra de color). El archivo va en la carpeta "www"
+# junto a app.R: www/logo_beyond_insights.png. Si no está, se muestra el nombre en texto.
+LOGO_ARCHIVO <- "logo_beyond_insights.png"
+ALTO_LOGO    <- "34px"
+logo_beyond <- if (file.exists(file.path("www", LOGO_ARCHIVO))) {
+  tags$img(src = LOGO_ARCHIVO, alt = "Beyond Insights",
+           style = paste0("height: ", ALTO_LOGO, "; width: auto; margin: 2px 6px; padding: 3px 8px;",
+                          " background: #FFFFFF; border-radius: 6px;"))
+} else {
+  tags$span("Beyond Insights", style = "font-weight: 600; margin: 0 8px;")
+}
+
 ui <- page_navbar(
-  title = "Customer Intelligence Scan",
+  title = "Customer Scan",
+  window_title = "Customer Scan | Beyond Insights",
   theme = bs_theme(bootswatch = "materia", primary = "#2B5F5A"),
   header = tags$head(tags$style(HTML(css_vista2))),
   
@@ -374,7 +388,11 @@ ui <- page_navbar(
                 )
               )
             )
-  )
+  ),
+
+  # ===== Logo arriba a la derecha =====
+  nav_spacer(),
+  nav_item(logo_beyond)
 )
 
 # ---------- server ----------
